@@ -1,5 +1,5 @@
 /* You & Yo: keeps the game on the phone so it opens with no signal. */
-const CACHE='you-and-yo-6f4cbb520f';
+const CACHE='you-and-yo-45a6f9608b';
 const SHELL=["./", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "fonts/fraunces-normal.woff2", "fonts/fraunces-italic.woff2", "fonts/instrument-sans-normal.woff2", "fonts/instrument-sans-italic.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
