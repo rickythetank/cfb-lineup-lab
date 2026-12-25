@@ -1346,6 +1346,26 @@ YY.register({id:'stack',kind:'coop',icon:'🥞',fresh:true,mode:'field',
 YY.boot();
 /* keep a copy on the phone, so the game opens with no signal */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+/* a small status line for support: add #check to the address, or tap the big title five times */
+(()=>{
+  let box=null,timer=0;
+  const line=async()=>{
+    let sw='not supported here',n=0,ctl=false;
+    try{if('serviceWorker' in navigator){const r=await navigator.serviceWorker.getRegistration();sw=r?(r.active?'active':r.installing?'installing':r.waiting?'waiting':'registered'):'none';ctl=!!navigator.serviceWorker.controller;for(const k of await caches.keys())n+=(await (await caches.open(k)).keys()).length;}}catch(e){sw='error: '+e.message;}
+    const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+    box.textContent='You & Yo app check | copy kept on this phone: '+sw+' | files saved: '+n+' | opening from the saved copy: '+(ctl?'yes':'no')+' | running as an app: '+(alone?'yes':'no')+' | online: '+(navigator.onLine?'yes':'no');
+  };
+  const show=()=>{
+    if(box){box.remove();box=null;clearInterval(timer);return;}
+    box=document.createElement('p');box.id='check';
+    box.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:99;margin:0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.88);color:#9ad8a8;font:13px/1.5 ui-monospace,Menlo,monospace';
+    document.body.appendChild(box);line();timer=setInterval(line,1500);
+  };
+  if(location.hash==='#check')addEventListener('load',show);
+  addEventListener('hashchange',()=>{if(location.hash==='#check'&&!box)show();});
+  let taps=0,first=0;const h=document.querySelector('#home h1');
+  if(h)h.addEventListener('click',()=>{const t=Date.now();if(t-first>3000){first=t;taps=0;}if(++taps>=5){taps=0;show();}});
+})();
 </script>
 </body>
 </html>
