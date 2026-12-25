@@ -22,6 +22,7 @@
 <style>
 :root{
   /* Plan: a candlelit table seen from above. The phone lies flat between two people; each half of the screen belongs to one of them and speaks only their language: candle amber and upright for English, rose and italic for Spanish. Big touch pads near each player's edge, words near the middle. One dark theme on purpose: it is played in a dim restaurant. */
+  --uh:1vh; --uw:1vw; --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
   --ink:#190a10; --plate:#2a131c; --plate2:#371a26; --linen:#f5e9dc; --candle:#f3b85a; --rose:#f58fa5; --sage:#9ad8a8; --bad:#6b2433;
   --en:#f8dcab; --es:#f9bfca; --mute:#b79aa4; --line:rgba(245,233,220,.17); --glow-en:rgba(243,184,90,.16); --glow-es:rgba(245,143,165,.19);
   --display:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -31,6 +32,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--linen);font:17px/1.4 var(--body);-webkit-text-size-adjust:100%;overscroll-behavior:none}
 button,input{font:inherit;color:inherit;margin:0}
+input::placeholder{color:var(--mute);opacity:.75}
 button{cursor:pointer}
 h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
@@ -45,9 +47,9 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 <body>
 
 <style>
-#home{height:100%;overflow-y:auto;max-width:520px;margin:0 auto;padding:26px 22px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;touch-action:manipulation}
+#home{height:100%;overflow-y:auto;max-width:520px;margin:0 auto;padding:calc(26px + var(--sat)) 22px calc(40px + var(--sab));display:flex;flex-direction:column;gap:16px;touch-action:manipulation}
 .tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;line-height:1.55}
-.mark{display:flex;align-items:baseline;gap:.07em;margin-top:4px;font-weight:600;font-size:clamp(60px,21vw,96px);line-height:.92;letter-spacing:-.035em}
+.mark{display:flex;align-items:baseline;gap:.07em;margin-top:4px;font-weight:600;font-size:clamp(60px,calc(21 * var(--uw)),96px);line-height:.92;letter-spacing:-.035em}
 .mark .a{color:var(--candle)} .mark .amp{color:var(--mute);font-weight:300;font-style:italic;font-size:.55em;margin:0 .04em} .mark .b{color:var(--rose);font-style:italic}
 .how{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
 .demo{display:grid;justify-items:center;gap:6px;font-family:var(--display);font-size:13px}
@@ -99,8 +101,8 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
     <p class="lead"><span class="en">Lay the phone flat between you. Each of you plays your own half, at the same time.</span><span class="es">Pongan el teléfono acostado entre ustedes. Cada quien juega en su mitad, al mismo tiempo.</span></p>
   </div>
   <form id="names" class="names" autocomplete="off">
-    <label for="n0"><span class="en">English, bottom half</span><input id="n0" name="n0" type="text" value="Sol" maxlength="12" autocapitalize="words" autocomplete="off" spellcheck="false"></label>
-    <label for="n1"><span class="es">Español, mitad de arriba</span><input id="n1" name="n1" type="text" value="Luna" maxlength="12" autocapitalize="words" autocomplete="off" spellcheck="false"></label>
+    <label for="n0"><span class="en">English, bottom half</span><input id="n0" name="n0" type="text" value="" placeholder="Your name" maxlength="12" autocapitalize="words" autocomplete="off" spellcheck="false"></label>
+    <label for="n1"><span class="es">Español, mitad de arriba</span><input id="n1" name="n1" type="text" value="" placeholder="Tu nombre" maxlength="12" autocapitalize="words" autocomplete="off" spellcheck="false"></label>
     <fieldset class="sit">
       <legend><span class="en">How you sit</span><span class="es">Cómo se sientan</span></legend>
       <button type="button" class="seg" id="sitA" aria-pressed="true"><span class="en">Face to face</span><span class="es">Frente a frente</span></button>
@@ -117,7 +119,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 </section>
 
 <style>
-#table{position:relative;height:100%;max-width:560px;margin:0 auto;padding:16px 0 calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#table{position:relative;height:100%;max-width:560px;margin:0 auto;padding:calc(16px + var(--sat)) 0 calc(8px + var(--sab));display:flex;flex-direction:column;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .seat{position:relative;z-index:0;flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:2px 16px 12px}
 .seat.rot{transform:rotate(180deg)}
 .seat::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 85% at 50% 100%,var(--glow),transparent 72%)}
@@ -134,10 +136,10 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 #table[data-mode="field"] .seat,#table[data-mode="full"] .seat{flex:0 0 auto;padding-bottom:12px}
 #table[data-mode="full"] .pane{display:none}
 #table[data-mode="field"] #seatB .pane,#table[data-mode="field"] #seatT.rot .pane{order:-1}
-#table[data-mode="field"] .pad{flex:none;height:clamp(54px,10vh,78px);font-size:clamp(22px,6.5vw,30px)}
-#pause{position:absolute;left:5px;top:50%;z-index:6;width:34px;height:34px;margin-top:-13px;display:flex;gap:4px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--plate);opacity:.8;padding:0}
+#table[data-mode="field"] .pad{flex:none;height:clamp(54px,calc(10 * var(--uh)),78px);font-size:clamp(22px,calc(6.5 * var(--uw)),30px)}
+#pause{position:absolute;left:5px;top:calc(50% + (var(--sat) - var(--sab)) / 2);z-index:6;width:32px;height:32px;margin-top:4px;display:flex;gap:4px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--plate);opacity:.8;padding:0}
 #pause i{width:3px;height:11px;border-radius:2px;background:var(--linen)}
-#veil{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:30px 22px;background:rgba(14,5,8,.93)}
+#veil{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:calc(30px + var(--sat)) 22px calc(30px + var(--sab));background:rgba(14,5,8,.93)}
 .menu{display:grid;gap:8px}
 .menu.rot{transform:rotate(180deg)}
 .menu button{padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--plate);font-size:17px;text-align:left}
@@ -145,12 +147,12 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 
 /* shared building blocks inside a pane: words toward the middle, controls toward the player */
 .say{flex:none;display:grid;gap:3px;justify-items:center;text-align:center}
-.say h3{font-size:clamp(20px,6vw,27px);line-height:1.12}
+.say h3{font-size:clamp(20px,calc(6 * var(--uw)),27px);line-height:1.12}
 .say p{font-size:15px;line-height:1.3;color:var(--linen);opacity:.8;font-style:normal}
 .say.mini h3{font-size:19px}
 .step{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 .good{color:var(--sage)} .dim{opacity:.5}
-.pad{flex:1;min-height:0;display:grid;place-items:center;border:2px solid var(--line);border-radius:26px;background:var(--plate);font-family:var(--display);font-size:clamp(28px,9vw,44px);font-weight:600;font-style:inherit;color:var(--linen);transition:transform .08s,background .12s,opacity .12s}
+.pad{flex:1;min-height:0;display:grid;place-items:center;border:2px solid var(--line);border-radius:26px;background:var(--plate);font-family:var(--display);font-size:clamp(28px,calc(9 * var(--uw)),44px);font-weight:600;font-style:inherit;color:var(--linen);transition:transform .08s,background .12s,opacity .12s}
 .pad.wait{opacity:.72}
 .pad.go{background:var(--me);border-color:var(--me);color:var(--ink)}
 .pad.won{background:var(--sage);border-color:var(--sage);color:var(--ink)}
@@ -168,73 +170,75 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 .pp.p0{color:var(--candle)} .pp.p1{color:var(--rose)} .pp.co{color:var(--sage)}
 .grid2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;transition:opacity .15s}
 .grid2.locked{opacity:.3}
-.tile{display:grid;place-items:center;border:1px solid var(--line);border-radius:20px;background:var(--plate);font-size:clamp(34px,11vw,54px);font-style:normal;line-height:1;padding:0}
+.tile{display:grid;place-items:center;border:1px solid var(--line);border-radius:20px;background:var(--plate);font-size:clamp(34px,calc(11 * var(--uw)),54px);font-style:normal;line-height:1;padding:0}
 .row2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;transition:opacity .15s}
 .row2.locked{opacity:.3}
 .row2.low{flex:none}
 .grid6{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:8px;transition:opacity .15s}
 .grid6.out,.list3.hold,.row3.hold{opacity:.35}
 .grid6.mine .tile.hit{background:var(--sage)}
-.tile.sm{font-size:clamp(30px,10vw,48px);border-radius:18px}
+.tile.sm{font-size:clamp(30px,calc(10 * var(--uw)),48px);border-radius:18px}
 .tile.hit{border:2px solid var(--sage)} .tile.fade{opacity:.22} .tile.bad{opacity:.3}
-.yn{border:2px solid;border-radius:22px;background:var(--plate);font-family:var(--display);font-size:clamp(26px,8vw,36px);font-weight:600;font-style:inherit;padding:0}
+.yn{border:2px solid;border-radius:22px;background:var(--plate);font-family:var(--display);font-size:clamp(26px,calc(8 * var(--uw)),36px);font-weight:600;font-style:inherit;padding:0}
 .yn.yes{color:var(--sage)} .yn.no{color:var(--mute)}
 .boost{font-size:13px;font-style:normal;color:var(--sage)}
 .ours-line{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%;font-size:24px;line-height:1;font-style:normal}
-.name{border:2px solid;border-radius:22px;background:var(--plate);font-family:var(--display);font-size:clamp(22px,6.6vw,30px);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.name{border:2px solid;border-radius:22px;background:var(--plate);font-family:var(--display);font-size:clamp(22px,calc(6.6 * var(--uw)),30px);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
 .name.n-0{color:var(--candle);font-style:normal} .name.n-1{color:var(--rose);font-style:italic}
 .duo{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;gap:18px}
 .wp{display:grid;justify-items:center;gap:6px;width:38%;max-height:100%}
 .wp small{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-style:normal}
-.pk{display:grid;place-items:center;width:100%;aspect-ratio:1.15;border:2px solid;border-radius:22px;font-size:clamp(34px,11vw,54px);font-family:var(--display);font-style:normal;line-height:1}
+.pk{display:grid;place-items:center;width:100%;aspect-ratio:1.15;border:2px solid;border-radius:22px;font-size:clamp(34px,calc(11 * var(--uw)),54px);font-family:var(--display);font-style:normal;line-height:1}
 .waitmsg{flex:1;min-height:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;font-size:17px}
 .waitmsg>b{font-family:var(--display);font-size:46px;line-height:1;color:var(--sage);font-style:normal}
 .pipbox .msg{margin-top:4px;text-align:center;font-size:15px;line-height:1.2}
 .pk.p0{border-color:var(--candle);color:var(--candle)} .pk.p1{border-color:var(--rose);color:var(--rose)}
 .wp.p0 small{color:var(--candle)} .wp.p1 small{color:var(--rose)}
-.pk.txt{font-size:clamp(17px,5.2vw,23px);font-weight:600;padding:4px;overflow:hidden}
-.pic{flex:none;text-align:center;font-size:clamp(44px,14vw,66px);line-height:1.05;font-style:normal}
+.pk.txt{font-size:clamp(17px,calc(5.2 * var(--uw)),23px);font-weight:600;padding:4px;overflow:hidden}
+.pic{flex:none;text-align:center;font-size:clamp(44px,calc(14 * var(--uw)),66px);line-height:1.05;font-style:normal}
 .list3{flex:1;min-height:0;display:grid;grid-template-rows:repeat(3,1fr);gap:8px;transition:opacity .15s}
 .list3.out{opacity:.4}
-.wd{border:1px solid var(--line);border-radius:16px;background:var(--plate);font-size:clamp(20px,6.2vw,27px);font-weight:600;color:var(--linen);font-style:normal;padding:0 8px}
+.wd{border:1px solid var(--line);border-radius:16px;background:var(--plate);font-size:clamp(20px,calc(6.2 * var(--uw)),27px);font-weight:600;color:var(--linen);font-style:normal;padding:0 8px}
 .wd.bad{text-decoration:line-through;opacity:.5}
 .learn{flex:1;min-height:0;display:grid;place-content:center;justify-items:center;gap:2px;text-align:center;font-style:normal}
-.learn>b{font-family:var(--display);font-size:clamp(30px,9.5vw,44px);font-weight:600;color:var(--linen);line-height:1.1}
+.learn>b{font-family:var(--display);font-size:clamp(30px,calc(9.5 * var(--uw)),44px);font-weight:600;color:var(--linen);line-height:1.1}
 .learn .msg{font-size:17px;font-style:normal}
 .learn span{font-size:19px;color:var(--linen);opacity:.85}
 .learn span.good{font-family:var(--display);font-size:22px;color:var(--sage);opacity:1}
 .tagline{flex:none;text-align:center;font-family:var(--display);font-size:20px}
 .row3{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transition:opacity .15s}
 .row3.out{opacity:.4}
-.num{border:1px solid var(--line);border-radius:20px;background:var(--plate);font-family:var(--display);font-size:clamp(34px,11vw,52px);font-weight:600;font-style:normal;color:var(--linen);font-variant-numeric:tabular-nums;padding:0}
+.num{border:1px solid var(--line);border-radius:20px;background:var(--plate);font-family:var(--display);font-size:clamp(34px,calc(11 * var(--uw)),52px);font-weight:600;font-style:normal;color:var(--linen);font-variant-numeric:tabular-nums;padding:0}
 .num.bad{text-decoration:line-through;opacity:.5}
 .sky{position:relative;flex:1;min-height:0;border:1px dashed var(--line);border-radius:22px;overflow:hidden}
 .sky b{position:absolute;font-size:26px;line-height:1;color:var(--me);font-style:normal;transform:translate(-50%,-50%)}
 .track{position:relative;flex:none;height:44px;margin:6px 8px;border-radius:999px;background:var(--plate);border:1px solid var(--line)}
 .track .tg{position:absolute;top:-7px;bottom:-7px;width:4px;margin-left:-2px;border-radius:2px;background:var(--linen)}
 .track .mk{position:absolute;top:4px;bottom:4px;width:34px;margin-left:-17px;border-radius:999px;background:var(--me)}
-.count{margin:auto;font-family:var(--display);font-size:clamp(90px,30vw,140px);font-weight:600;font-style:normal;line-height:1;color:var(--me)}
+.count{margin:auto;font-family:var(--display);font-size:clamp(90px,calc(30 * var(--uw)),140px);font-weight:600;font-style:normal;line-height:1;color:var(--me)}
 .intro{margin:auto 0;display:grid;gap:6px;justify-items:center;text-align:center}
 .g-ico{font-size:42px;line-height:1.1;font-style:normal}
 .g-kind{padding:3px 11px;border:1px solid;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-style:normal}
 .g-kind.duel{color:var(--me)} .g-kind.coop{color:var(--sage)}
-.g-name{font-size:clamp(26px,8vw,34px);font-weight:600;line-height:1.05;color:var(--linen)}
+.g-name{font-size:clamp(26px,calc(8 * var(--uw)),34px);font-weight:600;line-height:1.05;color:var(--linen)}
 .g-how{max-width:26ch;font-size:16px;line-height:1.3}
 .ready{flex:none;min-height:60px;padding:8px 14px;border:2px solid var(--me);border-radius:999px;background:var(--me);color:var(--ink);font-family:var(--display);font-size:22px;font-weight:600;font-style:inherit;line-height:1.1;transition:transform .08s,background .12s}
 .ready.on{background:none;color:var(--me);font-size:16px}
+.ready.nudge{animation:nudge .9s ease-in-out infinite}
+@keyframes nudge{50%{transform:scale(1.035);box-shadow:0 0 0 6px var(--glow)}}
 .ready.ghost{background:none;color:var(--me)}
 .ready.small{min-height:44px;font-size:17px}
 /* short screens: the intro still has to fit in half the height */
 @media (max-height:700px){.intro{gap:3px}.g-ico{font-size:28px}.g-name{font-size:24px}.g-how{max-width:30ch;font-size:14px;line-height:1.25}.ready{min-height:48px;font-size:19px}.seat{padding-bottom:8px}.pane{gap:6px}}
 @media (max-height:590px){.g-ico{display:none}}
 .res{margin:auto;display:grid;gap:8px;justify-items:center;text-align:center}
-.res h2{font-size:clamp(30px,9.5vw,44px);font-weight:600;line-height:1.05;color:var(--linen)}
+.res h2{font-size:clamp(30px,calc(9.5 * var(--uw)),44px);font-weight:600;line-height:1.05;color:var(--linen)}
 .res.win h2,.res.coop h2{color:var(--sage)}
 .res.coop.zero h2{color:var(--linen)}
 .res.lose{opacity:.85}
 .res-s{font-size:16px;font-style:normal}
-.big{font-family:var(--display);font-size:clamp(40px,13vw,60px);font-weight:600;font-style:normal;line-height:1;font-variant-numeric:tabular-nums}
-.phrase{font-family:var(--display);font-size:clamp(22px,6.8vw,30px);font-weight:600;line-height:1.15;color:var(--linen)}
+.big{font-family:var(--display);font-size:clamp(40px,calc(13 * var(--uw)),60px);font-weight:600;font-style:normal;line-height:1;font-variant-numeric:tabular-nums}
+.phrase{font-family:var(--display);font-size:clamp(22px,calc(6.8 * var(--uw)),30px);font-weight:600;line-height:1.15;color:var(--linen)}
 .pron{font-size:15px;font-style:normal;color:var(--linen)}
 
 /* playfields */
@@ -245,7 +249,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 .sync .ms{position:relative;font-family:var(--display);font-size:15px;font-variant-numeric:tabular-nums}
 .sync .ms.bad{color:var(--mute)}
 .sync.ok .tgt{border-color:var(--sage);box-shadow:0 0 0 6px rgba(154,216,168,.25)}
-.four{position:absolute;left:50%;top:50%;width:min(calc(100% - 32px),52vh);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:8px;border:2px solid var(--line);border-radius:20px;transition:border-color .2s}
+.four{position:absolute;left:50%;top:50%;width:min(calc(100% - 32px),calc(52 * var(--uh)));aspect-ratio:1;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:8px;border:2px solid var(--line);border-radius:20px;transition:border-color .2s}
 .four.turn0{border-color:var(--candle)} .four.turn1{border-color:var(--rose)}
 .cell{border:1px solid var(--line);border-radius:50%;background:var(--plate);padding:0}
 .cell.t0{background:var(--candle);border-color:var(--candle)} .cell.t1{background:var(--rose);border-color:var(--rose)}
@@ -255,22 +259,22 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 .gatebar{display:block;width:60%;height:4px;margin-top:6px;border-radius:2px;background:var(--me);transform-origin:left center}
 /* turn buttons for the games played by turns */
 .acts{flex:none}
-.act{min-height:clamp(52px,9.5vh,72px);border:2px solid var(--me);border-radius:20px;background:var(--me);color:var(--ink);font-family:var(--display);font-size:clamp(19px,5.6vw,25px);font-weight:600;font-style:inherit;padding:0 6px}
+.act{min-height:clamp(52px,calc(9.5 * var(--uh)),72px);border:2px solid var(--me);border-radius:20px;background:var(--me);color:var(--ink);font-family:var(--display);font-size:clamp(19px,calc(5.6 * var(--uw)),25px);font-weight:600;font-style:inherit;padding:0 6px}
 .act.keep{background:none;color:var(--me)}
 .act[disabled]{opacity:.35}
 .acts.off{visibility:hidden} .acts .act{display:block}
 /* picture bingo */
 .bcard{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.btile{height:clamp(40px,7.2vh,56px);display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--plate);font-size:clamp(24px,4.6vh,32px);font-style:normal;line-height:1;padding:0}
+.btile{height:clamp(40px,calc(7.2 * var(--uh)),56px);display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--plate);font-size:clamp(24px,calc(4.6 * var(--uh)),32px);font-style:normal;line-height:1;padding:0}
 .btile.need{border:2px dashed var(--me)}
 .btile.called{border:2px solid var(--linen);animation:glow 1s ease-in-out infinite}
 .btile.marked{background:var(--me);border-color:var(--me)}
 .btile.line{box-shadow:0 0 0 3px var(--sage)}
 @keyframes glow{50%{background:var(--plate2)}}
 .call{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center}
-.call .cw{min-height:1.15em;font-family:var(--display);font-size:clamp(20px,6vw,28px);font-weight:600;line-height:1.15}
+.call .cw{min-height:1.15em;font-family:var(--display);font-size:clamp(20px,calc(6 * var(--uw)),28px);font-weight:600;line-height:1.15}
 .call .flip{transform:rotate(180deg)}
-.cpic{font-size:clamp(52px,11vh,84px);font-weight:400;line-height:1.05}
+.cpic{font-size:clamp(52px,calc(11 * var(--uh)),84px);font-weight:400;line-height:1.05}
 .cpic.pop{animation:pop .25s ease-out}
 @keyframes pop{from{transform:scale(.6);opacity:.3}}
 /* roll or keep */
@@ -285,16 +289,16 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 .dtrack.t0 i{background:var(--candle)} .dtrack.t0 b{color:var(--candle)}
 .dtrack.t1 i{background:var(--rose)} .dtrack.t1 b{color:var(--rose)}
 .rollbox{display:grid;place-content:center;justify-items:center;gap:8px}
-.die{width:clamp(74px,15vh,108px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:14%;border-radius:22%;background:var(--linen);transition:background .15s}
+.die{width:clamp(74px,calc(15 * var(--uh)),108px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:14%;border-radius:22%;background:var(--linen);transition:background .15s}
 .die i{align-self:center;justify-self:center;width:62%;aspect-ratio:1;border-radius:50%;background:var(--ink);opacity:0}
 .die[data-n="1"] i:nth-child(5),.die[data-n="2"] i:nth-child(1),.die[data-n="2"] i:nth-child(9),.die[data-n="3"] i:nth-child(1),.die[data-n="3"] i:nth-child(5),.die[data-n="3"] i:nth-child(9),.die[data-n="4"] i:nth-child(1),.die[data-n="4"] i:nth-child(3),.die[data-n="4"] i:nth-child(7),.die[data-n="4"] i:nth-child(9),.die[data-n="5"] i:nth-child(odd),.die[data-n="6"] i:nth-child(1),.die[data-n="6"] i:nth-child(3),.die[data-n="6"] i:nth-child(4),.die[data-n="6"] i:nth-child(6),.die[data-n="6"] i:nth-child(7),.die[data-n="6"] i:nth-child(9){opacity:1}
 .die.bad{background:var(--bad)} .die.bad i{background:var(--linen)}
 .pot{min-height:1.2em;font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums;color:var(--sage)}
-.endmsg{min-height:clamp(54px,10vh,78px);align-content:center}
+.endmsg{min-height:clamp(54px,calc(10 * var(--uh)),78px);align-content:center}
 /* spicy plate */
-.plates{position:absolute;left:50%;top:50%;width:min(calc(100% - 36px),46vh);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;border:2px solid var(--line);border-radius:22px;transition:border-color .2s}
+.plates{position:absolute;left:50%;top:50%;width:min(calc(100% - 92px),calc(46 * var(--uh)));aspect-ratio:1;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;border:2px solid var(--line);border-radius:22px;transition:border-color .2s}
 .plates.turn0{border-color:var(--candle)} .plates.turn1{border-color:var(--rose)}
-.lid{display:grid;place-items:center;border:1px solid var(--line);border-radius:16px;background:var(--plate);font-size:clamp(28px,6vh,40px);line-height:1;padding:0}
+.lid{display:grid;place-items:center;border:1px solid var(--line);border-radius:16px;background:var(--plate);font-size:clamp(28px,calc(6 * var(--uh)),40px);line-height:1;padding:0}
 .lid svg{width:62%;fill:var(--linen);opacity:.85}
 .lid.open{background:var(--ink)}
 .lid.hot{background:var(--bad);border-color:var(--bad)}
@@ -302,8 +306,16 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 .wheel{position:relative;height:92%;aspect-ratio:1;border:3px solid var(--linen);border-radius:50%;transition:transform 2.4s cubic-bezier(.16,.7,.18,1)}
 .wheel span{position:absolute;left:50%;top:50%;font-size:22px;line-height:1}
 .pin{position:absolute;left:50%;top:50%;width:0;height:0;border:9px solid transparent;border-right:16px solid var(--linen)}
-.fx{position:fixed;bottom:-34px;z-index:30;pointer-events:none;animation:float 1.5s ease-out forwards}
-@keyframes float{to{transform:translateY(-78vh) rotate(18deg);opacity:0}}
+#fx{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.fx{position:absolute;bottom:-34px;animation:float 1.5s ease-out forwards}
+@keyframes float{to{transform:translateY(calc(-78 * var(--uh))) rotate(18deg);opacity:0}}
+/* The phone was turned on its side (or the system thinks so while it lies flat): the table keeps its upright layout, tied to the phone itself. */
+html.side{--uh:1vw;--uw:1vh}
+html.side.ccw{--sat:env(safe-area-inset-left,0px);--sab:env(safe-area-inset-right,0px)}
+html.side.cw{--sat:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-left,0px)}
+html.side #table,html.side #fx{position:fixed;left:0;top:0;right:auto;bottom:auto;width:100vh;width:100dvh;height:100vw;height:100dvw;max-width:none;margin:0;transform-origin:0 0}
+html.side.ccw #table,html.side.ccw #fx{transform:rotate(-90deg) translateX(-100%)}
+html.side.cw #table,html.side.cw #fx{transform:rotate(90deg) translateY(-100%)}
 </style>
 <section id="table" data-mode="split" hidden>
   <div class="seat rot" id="seatT"><div class="hud" id="hudT"></div><div class="pane" id="paneT"></div></div>
@@ -313,19 +325,6 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
   <div id="veil" hidden></div>
 </section>
 <div id="fx" aria-hidden="true"></div>
-<style>
-/* app build */
-#home{padding-top:calc(26px + env(safe-area-inset-top))}
-#table{padding-top:calc(16px + env(safe-area-inset-top))}
-#pause{top:calc(50% + (env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 2)}
-#veil{padding-top:calc(30px + env(safe-area-inset-top));padding-bottom:calc(30px + env(safe-area-inset-bottom))}
-#turn{position:fixed;inset:0;z-index:50;display:none;place-content:center;justify-items:center;gap:10px;padding:24px;background:var(--ink);text-align:center;font-family:var(--display);font-size:20px}
-#turn b{font-size:44px;font-weight:400;line-height:1}
-#turn .es{font-style:italic;color:var(--rose)} #turn .en{color:var(--candle)}
-@media (orientation:landscape) and (max-height:500px){#turn{display:grid}}
-</style>
-<div id="turn" aria-live="polite"><b>&#8635;</b><span class="en">Turn the phone upright</span><span class="es">Pon el tel&eacute;fono en vertical</span></div>
-
 
 <script>
 /* You & Yo, tabletop edition: engine.
@@ -342,7 +341,7 @@ YY.register=g=>{YY.games[g.id]=g;YY.list.push(g.id);};
 const TOP=1,BOT=0;
 
 /* ---------- state ---------- */
-const fresh=()=>({v:2,names:['Sol','Luna'],across:false,score:[0,0],hearts:0,setScore:[0,0],setNo:0,setPos:0,played:0,plays:{},seen:{},used:{},ours:[],on:false,solo:null});
+const fresh=()=>({v:2,names:['',''],across:false,score:[0,0],hearts:0,setScore:[0,0],setNo:0,setPos:0,played:0,plays:{},seen:{},used:{},ours:[],on:false,solo:null});
 let S=fresh();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(_){return null;}}
@@ -351,6 +350,26 @@ const el={home:$('#home'),table:$('#table'),field:$('#field'),veil:$('#veil'),fx
 el.seat[TOP]=$('#seatT');el.pane[TOP]=$('#paneT');el.hud[TOP]=$('#hudT');
 el.seat[BOT]=$('#seatB');el.pane[BOT]=$('#paneB');el.hud[BOT]=$('#hudB');
 el.seat[0].dataset.p='0';el.seat[1].dataset.p='1';
+
+/* ---------- a phone turned on its side: keep the table upright relative to the phone (see html.side in the styles) ---------- */
+YY.side='';
+(()=>{
+  if(!window.matchMedia)return;
+  /* only touch devices the size of a phone; "?sidetest" lets a desktop test browser try it too */
+  const mq=matchMedia('(orientation:landscape) and (max-height:500px) and (min-width:560px)'+(/[?&]sidetest\b/.test(location.search)?'':' and (pointer:coarse)')),R=document.documentElement;
+  const set=()=>{
+    const on=mq.matches;let a=90;
+    try{if(screen.orientation&&typeof screen.orientation.angle==='number')a=screen.orientation.angle;else if(typeof window.orientation==='number')a=(window.orientation+360)%360;}catch(_){}
+    const cw=on&&a===270;
+    R.classList.toggle('side',on);R.classList.toggle('cw',cw);R.classList.toggle('ccw',on&&!cw);YY.side=on?(cw?'cw':'ccw'):'';
+  };
+  try{mq.addEventListener('change',set);}catch(_){try{mq.addListener(set);}catch(__){}}
+  addEventListener('orientationchange',()=>setTimeout(set,60));addEventListener('resize',set);
+  try{screen.orientation.addEventListener('change',set);}catch(_){}
+  set();
+})();
+/* where a touch landed inside an element, in the element's own upright coordinates */
+YY.pt=(e,elm)=>{const r=elm.getBoundingClientRect(),s=YY.side;return s==='ccw'?{x:r.bottom-e.clientY,y:e.clientX-r.left}:s==='cw'?{x:e.clientY-r.top,y:r.right-e.clientX}:{x:e.clientX-r.left,y:e.clientY-r.top};};
 
 const nm=p=>esc(S.names[p]||(p?'Luna':'Sol'));
 const tag=p=>'<b class="n'+p+'">'+nm(p)+'</b>';
@@ -387,14 +406,15 @@ const wait=ms=>new Promise(r=>after(ms,r,'game'));
 let lst=[];
 function on(elm,type,fn,opts){if(!elm)return;elm.addEventListener(type,fn,opts);lst.push([elm,type,fn,opts]);}
 function offAll(){lst.forEach(a=>a[0].removeEventListener(a[1],a[2],a[3]));lst=[];}
-function tap(elm,fn){on(elm,'pointerdown',e=>{if(clock.paused)return;e.preventDefault();try{fn(elm,e);}catch(err){crash(err);}});}
+let deaf=0;
+function tap(elm,fn){on(elm,'pointerdown',e=>{if(clock.paused||clock.t<deaf)return;e.preventDefault();try{fn(elm,e);}catch(err){crash(err);}});}
 const stop=e=>{e.preventDefault();};
 ['touchstart','touchmove','gesturestart','gesturechange','contextmenu','dblclick'].forEach(t=>el.table.addEventListener(t,stop,{passive:false}));
 
 /* ---------- stage ---------- */
 function setMode(m){el.table.dataset.mode=m;}
 function both(fn){for(let p=0;p<2;p++){const r=fn(p,el.pane[p]);if(typeof r==='string')el.pane[p].innerHTML=r;}}
-function clearStage(){clearGroup('game');offAll();el.pane[0].innerHTML='';el.pane[1].innerHTML='';el.field.innerHTML='';setMode('split');}
+function clearStage(){clearGroup('game');offAll();deaf=0;el.pane[0].innerHTML='';el.pane[1].innerHTML='';el.field.innerHTML='';setMode('split');}
 function hud(){for(let p=0;p<2;p++){const o=1-p;el.hud[p].innerHTML='<span class="n'+p+'">'+nm(p)+' <b>'+S.score[p]+'</b></span><span class="hearts">♥ <b>'+S.hearts+'</b></span><span class="n'+o+'"><b>'+S.score[o]+'</b> '+nm(o)+'</span>';}}
 function cheer(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -447,6 +467,7 @@ function intro(g){return new Promise(res=>{
   el.pane.forEach((pn,p)=>tap($('[data-ready]',pn),b=>{
     if(rdy[p])return;rdy[p]=true;b.classList.add('on');b.innerHTML=fill(T.waiting[p],p);
     if((rdy[0]&&rdy[1])||!first)after(160,go,'game');
+    else{const o=$('[data-ready]',el.pane[1-p]);if(o)o.classList.add('nudge');cancel(auto);auto=after(8000,go,'game');}
   }));
   if(!first)auto=after(2200,go,'game');
 });}
@@ -527,10 +548,10 @@ async function playNext(){
   clearStage();hud();
   await intro(g);if(!live(t))return;
   if(g.count){await countdown();if(!live(t))return;}
-  clearStage();setMode(g.mode||'split');
+  clearStage();setMode(g.mode||'split');deaf=clock.t+700;
   const res=await new Promise(resolve=>{curEnd=resolve;try{g.run(makeCtx(g,r=>{if(curEnd===resolve){curEnd=null;resolve(r);}}));}catch(e){crash(e);}});
   if(!live(t))return;
-  clearGroup('game');offAll();
+  clearGroup('game');offAll();deaf=0;
   S.seen[g.id]=1;S.plays[g.id]=(S.plays[g.id]|0)+1;S.played++;
   await result(g,res);if(!live(t))return;
   if(!S.solo){S.setPos++;if(S.setPos>=curSet().length){await setEnd(t);if(!live(t))return;}}
@@ -562,16 +583,18 @@ function tally(){
   box.innerHTML=it.map(i=>'<li><span class="ico">'+L[i][0]+'</span><span><span class="en">'+esc(L[i][1])+'</span><span class="es">'+esc(L[i][2])+'</span></span></li>').join('');
 }
 function demo(){
-  $('#dn0').textContent=$('#dw0').textContent=S.names[0];$('#dn1').textContent=$('#dw1').textContent=S.names[1];
+  $('#dn0').textContent=$('#dw0').textContent=S.names[0]||'Sol';$('#dn1').textContent=$('#dw1').textContent=S.names[1]||'Luna';
   $('#demo').classList.toggle('across',!!S.across);
   $('#sitA').setAttribute('aria-pressed',S.across?'true':'false');$('#sitS').setAttribute('aria-pressed',S.across?'false':'true');
 }
 function showHome(){run++;curEnd=null;el.fx.innerHTML='';clearStage();el.veil.hidden=true;clock.paused=false;el.table.hidden=true;el.home.hidden=false;S.on=false;save();demo();tally();}
 function showTable(){el.home.hidden=true;el.table.hidden=false;el.seat[TOP].classList.toggle('rot',!!S.across);hud();}
-function startSession(solo){S.on=true;S.solo=solo||null;save();showTable();awake();playNext();}
+function settle(){try{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();}catch(_){}const top=()=>{try{if(window.scrollX||window.scrollY)window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(_){}};top();setTimeout(top,60);setTimeout(top,350);setTimeout(top,900);}
+function startSession(solo){settle();S.on=true;S.solo=solo||null;save();showTable();awake();playNext();}
 function initHome(){
-  [$('#n0'),$('#n1')].forEach((inp,i)=>{inp.value=S.names[i];inp.addEventListener('input',()=>{S.names[i]=inp.value.trim().slice(0,12)||(i?'Luna':'Sol');save();demo();});});
-  $('#names').addEventListener('submit',e=>e.preventDefault());
+  [$('#n0'),$('#n1')].forEach((inp,i)=>{inp.value=S.names[i];inp.addEventListener('focus',()=>{try{inp.select();}catch(_){}});inp.addEventListener('input',()=>{S.names[i]=inp.value.trim().slice(0,12);save();demo();});});
+  $('#names').addEventListener('submit',e=>{e.preventDefault();settle();});
+  $('#names').addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||a.tagName!=='INPUT')settle();},60));
   $('#sitA').addEventListener('click',()=>{S.across=true;save();demo();});
   $('#sitS').addEventListener('click',()=>{S.across=false;save();demo();});
   $('#carta').innerHTML=YY.list.slice().sort((a,b)=>(YY.games[b].fresh?1:0)-(YY.games[a].fresh?1:0)).map(id=>{const g=YY.games[id];return '<li><button type="button" data-solo="'+id+'"><span class="ico">'+g.icon+'</span><span class="nm"><span class="en">'+esc(g.name[0])+(g.fresh?' <i class="newtag">'+T.fresh[0]+'</i>':'')+'</span><span class="es">'+esc(g.name[1])+(g.fresh?' <i class="newtag">'+T.fresh[1]+'</i>':'')+'</span></span><span class="kd">'+T.kind[g.kind][0]+'<br>'+T.kind[g.kind][1]+'</span></button></li>';}).join('');
@@ -750,7 +773,7 @@ D.plans=[
   ['✈️','A surprise trip','Un viaje sorpresa'],['💆','A couples massage','Un masaje en pareja'],['📸','A photo shoot','Una sesión de fotos'],
   ['🍕','Make pizza at home','Hacer pizza en casa'],['🕺','Dance in the living room','Bailar en la sala'],['🌌','Stargazing','Ver las estrellas'],
   ['🎭','A night at the theater','Una noche de teatro'],['⚽','A soccer match','Un partido de fútbol'],['🎣','Fishing','Ir a pescar'],
-  ['🚗','A road trip','Un viaje en carro'],['🏊','A night swim','Nadar de noche'],['🍦','Ice cream and a walk','Un helado y a caminar'],
+  ['🚗','A road trip','Un viaje por carretera'],['🏊','A night swim','Nadar de noche'],['🍦','Ice cream and a walk','Un helado y a caminar'],
   ['🎮','Video games','Videojuegos'],['🧘','Yoga together','Yoga en pareja'],['☕','Breakfast in bed','Desayuno en la cama'],
   ['🌮','A street food tour','Un recorrido de comida callejera'],['🎶','A concert','Un concierto'],['🛍️','A shopping day','Un día de compras'],
   ['🏝️','A trip to an island','Un viaje a una isla'],['❄️','A trip to see snow','Un viaje a la nieve'],['🎂','Bake a cake','Hornear una torta'],
@@ -804,7 +827,7 @@ const duo=(c,p,inner,txt)=>'<div class="duo">'+[p,1-p].map(q=>'<span class="wp p
 const waiting=(c,p)=>'<div class="waitmsg"><b>✓</b><span>'+c.fill(T.waiting[p],p)+'</span></div>';
 function canvas(c){
   c.field.innerHTML='<canvas class="cv"></canvas>';
-  const cv=c.field.firstChild,x=cv.getContext('2d'),r=cv.getBoundingClientRect(),k=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+  const cv=c.field.firstChild,x=cv.getContext('2d'),r={width:cv.clientWidth,height:cv.clientHeight},k=Math.max(1,Math.min(3,window.devicePixelRatio||1));
   cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k);x.setTransform(k,0,0,k,0,0);
   return {cv,x,W:r.width,H:r.height};
 }
@@ -1021,7 +1044,7 @@ YY.register({id:'pong',kind:'duel',icon:'🏓',mode:'full',
     let ball={x:W/2,y:H/2,vx:0,vy:0},on=false,over=false,toward=c.rand(2);
     const base=H*(0.00048+0.00004*Math.min(4,c.level)),vmax=H*0.0012;
     const serve=()=>{on=false;ball={x:W/2,y:H/2,vx:0,vy:0};c.after(900,()=>{if(over)return;const a=Math.random()*0.8-0.4,d=toward===c.top?-1:1;ball.vx=Math.sin(a)*base;ball.vy=Math.cos(a)*base*d;on=true;});};
-    const aim=e=>{e.preventDefault();const r=cv.getBoundingClientRect(),py=e.clientY-r.top,p=py<H/2?c.top:c.bot;moved[p]=true;pad[p].tx=Math.max(pw[p]/2,Math.min(W-pw[p]/2,e.clientX-r.left));};
+    const aim=e=>{e.preventDefault();const q=YY.pt(e,cv),p=q.y<H/2?c.top:c.bot;moved[p]=true;pad[p].tx=Math.max(pw[p]/2,Math.min(W-pw[p]/2,q.x));};
     c.on(cv,'pointerdown',aim);c.on(cv,'pointermove',aim);
     const point=w=>{sc[w]++;on=false;if(sc[w]>=need){over=true;c.after(650,()=>c.end({win:w}));}else{toward=1-w;serve();}};
     const phys=h=>{
@@ -1059,7 +1082,7 @@ YY.register({id:'pong',kind:'duel',icon:'🏓',mode:'full',
 /* How many? (duel): first to two */
 YY.register({id:'count',kind:'duel',icon:'🔢',
   name:['How many?','¿Cuántos?'],
-  how:['Count the hearts. Tap the number first.','Cuenta los corazones. Toca el número primero.'],
+  how:['Count the hearts. Tap the number first.','Cuenta los corazones. Toca el número antes que {O}.'],
   boost:EARLY,
   run(c){
     const need=2,sc=[0,0];
@@ -1189,7 +1212,7 @@ const winLine=(c,p,w)=>'<div class="say mini"><h3'+(w===p?' class="good"':'')+'>
 /* Picture bingo (duel, pure luck). Every picture that comes up shows its word in both languages. */
 YY.register({id:'bingo',kind:'duel',icon:'🎱',fresh:true,mode:'field',
   name:['Picture bingo','Bingo de dibujos'],
-  how:['A picture comes up. If it is on your card, tap it. Three in a row wins.','Sale un dibujo. Si está en tu cartón, tócalo. Tres en línea gana.'],
+  how:['A picture comes up. If it is on your card, tap it. Three in a row wins.','Sale un dibujo. Si está en tu cartón, tócalo. Gana quien haga tres en línea.'],
   boost:['{B} gets the middle square free','{B} tiene gratis la casilla del centro'],
   run(c){
     const pics=D.bingo.map(e=>D.words.find(w=>w[0]===e)).filter(Boolean);
@@ -1266,7 +1289,7 @@ YY.register({id:'dice',kind:'duel',icon:'🎲',fresh:true,mode:'field',
 /* Spicy plate (duel, pure suspense): nine covered plates, one chili */
 YY.register({id:'spicy',kind:'duel',icon:'🌶️',fresh:true,mode:'field',
   name:['Spicy plate','Plato picante'],
-  how:['Take turns lifting a lid. Whoever finds the chili loses.','Por turnos, destapa un plato. Quien destape el picante, pierde.'],
+  how:['Take turns lifting a lid. Whoever finds the chili loses.','Por turnos. Destapa un plato. Pierde quien destape el picante.'],
   run(c){
     const N=9,hot=c.rand(N),treats=c.shuffle(['🍰','🍓','🍫','🍪','🍮','🧁','🍩','🍬','🍒','🍯']),open=[];
     const LID='<svg viewBox="0 0 44 34" aria-hidden="true"><circle cx="22" cy="5" r="3.2"/><path d="M5 27a17 17 0 0 1 34 0z"/><rect x="2" y="28" width="40" height="3.4" rx="1.7"/></svg>';
@@ -1295,6 +1318,7 @@ YY.register({id:'stack',kind:'coop',icon:'🥞',fresh:true,mode:'field',
   name:['Stack the plates','Apilen los platos'],
   how:['Take turns. Tap to drop the plate on the pile.','Por turnos. Toca para soltar el plato sobre la pila.'],
   run(c){
+    c.both(p=>'<div class="pipbox">'+U.msg('0 / 12')+'</div><button type="button" class="pad wait"><span>'+['Wait…','Espera…'][p]+'</span></button>');   /* same height as during play: measure the drawing area after this */
     const {x,W,H}=U.canvas(c),C=U.colors();
     const GOAL=12,ph=Math.max(11,Math.min(20,(H-56)/(GOAL+2))),base=H-14;
     const stack=[{l:W*0.26,w:W*0.48,p:-1}];
@@ -1326,7 +1350,7 @@ YY.register({id:'stack',kind:'coop',icon:'🥞',fresh:true,mode:'field',
       x.clearRect(0,0,W,H);
       x.fillStyle=C.line;x.fillRect(16,base,W-32,2);
       x.font='600 13px system-ui,sans-serif';x.textBaseline='middle';
-      for(const n of [4,8,12]){const y=yTop(n);x.fillStyle=tall()>=n?C.sage:C.line;x.fillRect(22,y,W-38,1);x.fillStyle=tall()>=n?C.sage:C.linen;x.globalAlpha=tall()>=n?1:.45;x.fillText('♥',6,y);x.globalAlpha=1;}
+      for(const n of [4,8,12]){const y=yTop(n);x.fillStyle=tall()>=n?C.sage:C.line;x.fillRect(16,y,W-42,1);x.fillStyle=tall()>=n?C.sage:C.linen;x.globalAlpha=tall()>=n?1:.45;x.fillText('♥',W-21,y);x.globalAlpha=1;}
       stack.forEach((s,i)=>plate(s.l,yTop(i),s.w,s.p<0?C.linen:C.p[s.p]));
       if(cur)plate(cur.l,yTop(stack.length)-8,cur.w,C.p[turn]);
       if(fall)plate(fall.l,fall.y,fall.w,C.p[fall.p]);
@@ -1345,7 +1369,17 @@ YY.register({id:'stack',kind:'coop',icon:'🥞',fresh:true,mode:'field',
 <script>
 YY.boot();
 /* keep a copy on the phone, so the game opens with no signal */
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  const had=!!navigator.serviceWorker.controller;let done=false;
+  addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{try{r.update();}catch(_){}}).catch(()=>{});});
+  /* a newer version has just been saved: show it now if we are on the start screen and nobody is typing */
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!had||done)return;done=true;
+    let again=false;try{again=sessionStorage.getItem('yy-fresh')==='1';sessionStorage.setItem('yy-fresh','1');}catch(_){}
+    const a=document.activeElement;
+    if(!again&&!document.querySelector('#home').hidden&&!(a&&a.tagName==='INPUT'))location.reload();
+  });
+}
 /* a small status line for support: add #check to the address, or tap the big title five times */
 (()=>{
   let box=null,timer=0;
@@ -1358,7 +1392,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventLi
   const show=()=>{
     if(box){box.remove();box=null;clearInterval(timer);return;}
     box=document.createElement('p');box.id='check';
-    box.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:99;pointer-events:none;margin:0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.88);color:#9ad8a8;font:13px/1.5 ui-monospace,Menlo,monospace';
+    box.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:99;pointer-events:none;margin:0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.88);color:#9ad8a8;font:13px/1.5 ui-monospace,Menlo,monospace';
     document.body.appendChild(box);line();timer=setInterval(line,1500);
   };
   if(location.hash==='#check')addEventListener('load',show);
